@@ -3,13 +3,13 @@
 if status is-interactive; and test -t 1
     set -l bg
     if set -q WSL_DISTRO_NAME
-        set bg '#0d1a2a'
+        set bg '#2a2235'
     else if test (prompt_hostname) = revon
         set bg '#3a0d0d'
     else if test (prompt_hostname) = pinata
         set bg '#102a0d'
     else if test (prompt_hostname) = burrow
-        set bg '#262626'
+        set bg '#1e2530'
     end
 
     if test -n "$bg"
