@@ -8,6 +8,8 @@ if status is-interactive; and test -t 1
         set bg '#3a0d0d'
     else if test (prompt_hostname) = pinata
         set bg '#102a0d'
+    else if test (prompt_hostname) = burrow
+        set bg '#262626'
     end
 
     if test -n "$bg"
