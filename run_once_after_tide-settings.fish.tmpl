@@ -1,0 +1,16 @@
+{{- if stat (joinPath .chezmoi.destDir ".config/fish/functions/tide.fish") -}}
+#!/usr/bin/env fish
+# tide の設定（ユニバーサル変数の tide_*）を、.chezmoitemplates/tide-settings.fish の値にそろえる。
+# tide は入れたときに設定を lean で上書きするので、tide が入る前に流しても残らない。
+# そのため、tide が入っていないときはテンプレートを空にして実行させない。
+# run_once は中身のハッシュで実行済みかを見分けるので、空の中身が記録されても、
+# tide が入ったあとの apply では中身が変わって実行される。
+# tide-settings.fish の内容が変わったときも、もう一度実行される。
+
+if not functions -q tide
+    echo "tide is not loaded; skipping tide settings" >&2
+    exit 1
+end
+
+{{ include ".chezmoitemplates/tide-settings.fish" }}
+{{- end }}
